@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: failover-db-rotation
+
+datasource:
+  primary:
+    jdbcUrl: jdbc:postgresql://localhost:5432/sparcs
+    username: shail
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+  secondary:
+    jdbcUrl: jdbc:postgresql://localhost:5433/sparcs_bkp
+    username: shail
+    password: password
+    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 9090
