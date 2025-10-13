@@ -18,7 +18,11 @@ public class FailoverAspect {
         this.routingDataSource = routingDataSource;
     }
 
-    @Around("execution(* org.springframework.jdbc.core.JdbcTemplate.*(..)) || execution(* javax.sql.DataSource.getConnection(..))")
+    @Around("""
+            execution(* javax.sql.DataSource.getConnection(..))
+            || execution(* org.springframework.orm.jpa.EntityManagerFactoryUtils.doGetTransactionalEntityManager(..))
+            || execution(* org.springframework.jdbc.datasource.DataSourceUtils.doGetConnection(..))
+            """)
     public Object handleFailover(ProceedingJoinPoint pjp) throws Throwable {
         try {
             return pjp.proceed();
