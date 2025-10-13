@@ -34,4 +34,9 @@ public class EmployeeController {
     public Employee add(@RequestBody Employee emp) {
         return repo.save(emp);
     }
+
+    @PostMapping(value = "/insert/{name}/{dept}")
+    public Employee addInsert(@PathVariable("name") String name, @PathVariable("dept") String dept) {
+        return repo.insertEmp(name, dept);
+    }
 }
