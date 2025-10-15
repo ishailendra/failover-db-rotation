@@ -13,9 +13,11 @@ import java.sql.SQLTransientConnectionException;
 public class FailoverAspect {
 
     private final FailoverRoutingDataSource routingDataSource;
+    private final RecoveryScheduler recoveryScheduler;
 
-    public FailoverAspect(FailoverRoutingDataSource routingDataSource) {
+    public FailoverAspect(FailoverRoutingDataSource routingDataSource, RecoveryScheduler recoveryScheduler) {
         this.routingDataSource = routingDataSource;
+        this.recoveryScheduler = recoveryScheduler;
     }
 
     @Around("""
@@ -30,9 +32,9 @@ public class FailoverAspect {
             if (isConnectionFailure(ex) && routingDataSource.isPrimary()) {
                 System.err.println("Detected DB1 failure! Switching to DB2...");
                 routingDataSource.switchToSecondary();
-            } else if (isConnectionFailure(ex) && !routingDataSource.isPrimary()) {
-                System.err.println("Detected DB2 failure! Switching to DB1...");
-                routingDataSource.switchToPrimary();
+
+                // ✅ Start periodic recovery checks
+                recoveryScheduler.startRecoveryChecks();
             }
             throw ex;
         }
