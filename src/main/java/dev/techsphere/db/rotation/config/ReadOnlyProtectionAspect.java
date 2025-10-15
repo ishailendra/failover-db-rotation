@@ -1,3 +1,4 @@
+/*
 package dev.techsphere.db.rotation.config;
 
 import org.aspectj.lang.ProceedingJoinPoint;
@@ -8,10 +9,12 @@ import org.springframework.stereotype.Component;
 
 import java.util.Arrays;
 
+*/
 /**
  * Combined read-only protection for failover datasource setups.
  * Blocks any write operations when current datasource = secondary (read-only DB).
- */
+ *//*
+
 @Aspect
 @Component
 public class ReadOnlyProtectionAspect {
@@ -83,3 +86,4 @@ public class ReadOnlyProtectionAspect {
                 .anyMatch(sql::startsWith);
     }
 }
+*/

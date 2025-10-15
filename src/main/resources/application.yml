@@ -11,9 +11,17 @@ datasource:
 
   secondary:
     jdbcUrl: jdbc:postgresql://localhost:5433/sparcs_bkp
-    username: shail
-    password: password
+    username: readonly_user
+    password: your_password
     driver-class-name: org.postgresql.Driver
 
 server:
   port: 9090
+
+#  CREATE USER readonly_user WITH PASSWORD 'your_password';
+#
+#  GRANT CONNECT ON DATABASE sparcs_bkp TO readonly_user;
+#  GRANT USAGE ON SCHEMA public TO readonly_user;
+#  GRANT SELECT ON ALL TABLES IN SCHEMA public TO readonly_user;
+#  ALTER DEFAULT PRIVILEGES IN SCHEMA public
+#  GRANT SELECT ON TABLES TO readonly_user;
