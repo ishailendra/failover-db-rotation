@@ -11,9 +11,13 @@ datasource:
 
   secondary:
     jdbcUrl: jdbc:postgresql://localhost:5433/sparcs_bkp
-    username: shail
-    password: password
+    username: readonly_user
+    password: your_password
     driver-class-name: org.postgresql.Driver
+
+failover:
+  recovery:
+    interval-minutes: 1
 
 server:
   port: 9090
