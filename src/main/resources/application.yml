@@ -1,0 +1,28 @@
+spring:
+  application:
+    name: failover-db
+  datasource:
+    driver-class-name: oracle.jdbc.OracleDriver
+    url: >
+      jdbc:oracle:thin:@(DESCRIPTION=
+        (LOAD_BALANCE=off)
+        (FAILOVER=on)
+        (ADDRESS_LIST=
+          (ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1521))
+          (ADDRESS=(PROTOCOL=TCP)(HOST=localhost)(PORT=1523))
+        )
+        (CONNECT_DATA=(SID=ORCL))
+      )
+    username: system
+    password: YourStrongPassword1
+
+# Postgres failover string
+#  datasource:
+#    url: jdbc:postgresql://localhost:5432,localhost:5433/sparcs
+#    username: shail
+#    password: password
+#    driver-class-name: org.postgresql.Driver
+
+server:
+  port: 9090
+
